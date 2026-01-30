@@ -1,0 +1,741 @@
+/* 
+==========================================
+ESTILOS CSS PARA PÁGINA BETTER SLEEP
+==========================================
+Este archivo contiene todos los estilos para la página web de Better Sleep.
+Organizado por secciones siguiendo el flujo del HTML.
+==========================================
+*/
+
+/* ================================
+   ESTILOS GENERALES Y RESET
+================================ */
+* {
+    /* Reset universal: elimina márgenes y padding por defecto */
+    margin: 0;
+    padding: 0;
+    
+    /* Modelo de caja border-box: el padding y border se incluyen en el width/height */
+    box-sizing: border-box;
+    
+    /* Fuente por defecto para todos los elementos */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    /* Color de texto principal */
+    color: #333;
+    
+    /* Altura de línea para mejor legibilidad */
+    line-height: 1.6;
+    
+    /* Color de fondo de toda la página */
+    background-color: #f8f9fa;
+}
+
+/* ================================
+   CONTENEDOR PRINCIPAL
+================================ */
+.container {
+    /* Ancho del 90% del viewport */
+    width: 90%;
+    
+    /* Ancho máximo para no expandirse demasiado en pantallas grandes */
+    max-width: 1200px;
+    
+    /* Centra el contenedor horizontalmente */
+    margin: 0 auto;
+    
+    /* Padding interno izquierdo y derecho */
+    padding: 0 15px;
+}
+
+/* ================================
+   ENCABEZADO Y NAVEGACIÓN
+================================ */
+header {
+    /* Color de fondo azul oscuro */
+    background-color: #1a365d;
+    
+    /* Color de texto blanco */
+    color: white;
+    
+    /* Espaciado vertical interno */
+    padding: 15px 0;
+    
+    /* Header fijo que se mantiene visible al hacer scroll */
+    position: sticky;
+    
+    /* Se mantiene en la parte superior */
+    top: 0;
+    
+    /* Asegura que el header esté sobre otros elementos */
+    z-index: 1000;
+    
+    /* Sombra sutil para dar profundidad */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.header-container {
+    /* Flexbox para alinear logo y navegación */
+    display: flex;
+    
+    /* Logo a la izquierda, navegación a la derecha */
+    justify-content: space-between;
+    
+    /* Centra verticalmente los elementos */
+    align-items: center;
+}
+
+.logo {
+    /* Flexbox para alinear icono y texto */
+    display: flex;
+    align-items: center;
+    
+    /* Espacio entre icono y texto */
+    gap: 10px;
+    
+    /* Tamaño de fuente grande */
+    font-size: 1.8rem;
+    
+    /* Texto en negrita */
+    font-weight: 700;
+}
+
+.logo i {
+    /* Color turquesa para el icono de luna */
+    color: #4fd1c7;
+}
+
+/* ================================
+   MENÚ DE NAVEGACIÓN
+================================ */
+nav ul {
+    /* Flexbox para menú horizontal */
+    display: flex;
+    
+    /* Elimina los puntos de lista */
+    list-style: none;
+    
+    /* Espacio entre elementos del menú */
+    gap: 25px;
+}
+
+nav a {
+    /* Color de texto blanco para enlaces */
+    color: white;
+    
+    /* Elimina subrayado por defecto */
+    text-decoration: none;
+    
+    /* Peso de fuente medio */
+    font-weight: 500;
+    
+    /* Transición suave para cambios de color */
+    transition: color 0.3s;
+    
+    /* Padding vertical para área clickeable */
+    padding: 5px 0;
+    
+    /* Posicionamiento para pseudo-elemento ::after */
+    position: relative;
+}
+
+/* Efecto hover en enlaces de navegación */
+nav a:hover {
+    color: #4fd1c7; /* Cambia a turquesa al pasar el mouse */
+}
+
+/* Línea decorativa debajo de enlaces */
+nav a::after {
+    content: ''; /* Elemento vacío necesario para pseudo-elementos */
+    position: absolute; /* Posicionamiento absoluto respecto al enlace */
+    bottom: 0; /* Alineado al fondo del enlace */
+    left: 0; /* Comienza desde la izquierda */
+    width: 0; /* Inicialmente sin ancho (invisible) */
+    height: 2px; /* Altura de la línea */
+    background-color: #4fd1c7; /* Color turquesa */
+    transition: width 0.3s; /* Animación suave del ancho */
+}
+
+/* Efecto hover para la línea decorativa */
+nav a:hover::after {
+    width: 100%; /* Se expande a todo el ancho del enlace */
+}
+
+/* ================================
+   SECCIÓN HERO (PORTADA)
+================================ */
+.hero {
+    /* Fondo con gradiente sobre imagen */
+    background: linear-gradient(rgba(26, 54, 93, 0.85), rgba(26, 54, 93, 0.9)), url('../images/Dispositivo antironquido.jpg');
+    
+    /* La imagen cubre todo el área */
+    background-size: cover;
+    
+    /* Centra la imagen de fondo */
+    background-position: center;
+    
+    /* Texto blanco sobre fondo oscuro */
+    color: white;
+    
+    /* Espaciado vertical grande */
+    padding: 100px 0;
+    
+    /* Texto centrado horizontalmente */
+    text-align: center;
+}
+
+.hero-content {
+    /* Ancho máximo para contenido hero */
+    max-width: 800px;
+    
+    /* Centra el contenedor */
+    margin: 0 auto;
+}
+
+.hero h1 {
+    /* Título grande para impacto visual */
+    font-size: 3rem;
+    
+    /* Espacio debajo del título */
+    margin-bottom: 20px;
+    
+    /* Altura de línea ajustada */
+    line-height: 1.2;
+}
+
+.hero p {
+    /* Texto ligeramente más grande */
+    font-size: 1.2rem;
+    
+    /* Espacio debajo del párrafo */
+    margin-bottom: 30px;
+    
+    /* Ligeramente transparente para contraste */
+    opacity: 0.9;
+}
+
+/* ================================
+   BOTÓN DE LLAMADA A LA ACCIÓN (CTA)
+================================ */
+.cta-button {
+    /* Botón en línea (no bloque) */
+    display: inline-block;
+    
+    /* Fondo turquesa */
+    background-color: #4fd1c7;
+    
+    /* Texto blanco */
+    color: white;
+    
+    /* Espaciado interno generoso */
+    padding: 15px 30px;
+    
+    /* Bordes completamente redondeados (cápsula) */
+    border-radius: 50px;
+    
+    /* Elimina subrayado */
+    text-decoration: none;
+    
+    /* Texto en negrita */
+    font-weight: 700;
+    
+    /* Tamaño de fuente ligeramente mayor */
+    font-size: 1.1rem;
+    
+    /* Transición suave para todos los cambios */
+    transition: all 0.3s;
+    
+    /* Sin borde */
+    border: none;
+    
+    /* Cursor de mano al pasar sobre botón */
+    cursor: pointer;
+}
+
+/* Efecto hover para botón CTA */
+.cta-button:hover {
+    background-color: #38b2ac; /* Color turquesa más oscuro */
+    transform: translateY(-3px); /* Efecto de elevación */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* Sombra para profundidad */
+}
+
+/* ================================
+   ESTILOS GENERALES DE SECCIONES
+================================ */
+section {
+    /* Espaciado vertical grande para cada sección */
+    padding: 80px 0;
+}
+
+.section-title {
+    /* Títulos de sección centrados */
+    text-align: center;
+    
+    /* Espacio debajo del título */
+    margin-bottom: 50px;
+}
+
+.section-title h2 {
+    /* Tamaño de fuente grande para títulos de sección */
+    font-size: 2.5rem;
+    
+    /* Color azul oscuro consistente con marca */
+    color: #1a365d;
+    
+    /* Espacio debajo del título */
+    margin-bottom: 15px;
+    
+    /* Posicionamiento para pseudo-elemento */
+    position: relative;
+    
+    /* Elemento en línea para centrado */
+    display: inline-block;
+}
+
+/* Línea decorativa debajo de títulos de sección */
+.section-title h2::after {
+    content: ''; /* Elemento vacío */
+    position: absolute; /* Posicionamiento absoluto respecto al título */
+    width: 70px; /* Ancho fijo */
+    height: 4px; /* Altura de la línea */
+    background-color: #4fd1c7; /* Color turquesa de marca */
+    bottom: -10px; /* Posicionada debajo del título */
+    left: 50%; /* Centrada horizontalmente */
+    transform: translateX(-50%); /* Ajuste fino para centrado perfecto */
+}
+
+.section-title p {
+    /* Color gris para texto descriptivo */
+    color: #666;
+    
+    /* Ancho máximo para mejor legibilidad */
+    max-width: 700px;
+    
+    /* Centrado horizontal */
+    margin: 0 auto;
+}
+
+/* ================================
+   SECCIÓN DE PRODUCTOS
+================================ */
+.products {
+    /* Fondo blanco para contraste */
+    background-color: #fff;
+}
+
+.products-grid {
+    /* Grid para disposición de productos */
+    display: grid;
+    
+    /* Columnas responsivas: mínimo 300px, máximo 1 fracción */
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    
+    /* Espacio entre elementos del grid */
+    gap: 30px;
+}
+
+.product-card {
+    /* Fondo gris claro para tarjetas */
+    background-color: #f8f9fa;
+    
+    /* Bordes redondeados */
+    border-radius: 10px;
+    
+    /* Oculta cualquier contenido que sobresalga */
+    overflow: hidden;
+    
+    /* Sombra sutil para dar profundidad */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    
+    /* Transición suave para efectos hover */
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Efecto hover para tarjetas de producto */
+.product-card:hover {
+    transform: translateY(-10px); /* Se eleva al pasar el mouse */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1); /* Sombra más pronunciada */
+}
+
+.product-img {
+    /* Altura fija para todas las imágenes */
+    height: 220px;
+    
+    /* Ocupa todo el ancho disponible */
+    width: 100%;
+    
+    /* Mantiene proporciones y recorta si es necesario */
+    object-fit: cover;
+}
+
+.product-content {
+    /* Espaciado interno dentro de la tarjeta */
+    padding: 25px;
+}
+
+.product-content h3 {
+    /* Tamaño de fuente para nombres de productos */
+    font-size: 1.5rem;
+    
+    /* Espacio debajo del nombre */
+    margin-bottom: 10px;
+    
+    /* Color azul oscuro consistente */
+    color: #1a365d;
+}
+
+.product-content p {
+    /* Color gris para descripciones */
+    color: #666;
+    
+    /* Espacio debajo de la descripción */
+    margin-bottom: 15px;
+}
+
+.product-price {
+    /* Tamaño grande para precios */
+    font-size: 1.5rem;
+    
+    /* Texto en negrita */
+    font-weight: 700;
+    
+    /* Color turquesa para destacar precio */
+    color: #4fd1c7;
+    
+    /* Espacio debajo del precio */
+    margin-bottom: 20px;
+}
+
+/* ================================
+   SECCIÓN SOBRE NOSOTROS
+================================ */
+.about {
+    /* Fondo gris claro para sección */
+    background-color: #f8f9fa;
+}
+
+.about-content {
+    /* Flexbox para disposición horizontal */
+    display: flex;
+    
+    /* Centra verticalmente los elementos */
+    align-items: center;
+    
+    /* Espacio entre texto e imagen */
+    gap: 50px;
+}
+
+.about-text {
+    /* Ocupa una fracción del espacio disponible */
+    flex: 1;
+}
+
+.about-text h3 {
+    /* Tamaño de fuente para subtítulo */
+    font-size: 1.8rem;
+    
+    /* Color azul oscuro */
+    color: #1a365d;
+    
+    /* Espacio debajo del subtítulo */
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    /* Espacio entre párrafos */
+    margin-bottom: 20px;
+    
+    /* Color gris oscuro para texto */
+    color: #555;
+}
+
+.about-img {
+    /* Ocupa una fracción del espacio disponible */
+    flex: 1;
+    
+    /* Bordes redondeados */
+    border-radius: 10px;
+    
+    /* Oculta cualquier contenido que sobresalga */
+    overflow: hidden;
+    
+    /* Sombra para dar profundidad */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.about-img img {
+    /* Ancho completo del contenedor */
+    width: 100%;
+    
+    /* Altura automática mantiene proporciones */
+    height: auto;
+    
+    /* Elemento de bloque para evitar espacios en blanco */
+    display: block;
+}
+
+/* ================================
+   SECCIÓN DE CARACTERÍSTICAS
+================================ */
+.features {
+    /* Fondo blanco para contraste */
+    background-color: #fff;
+}
+
+.features-grid {
+    /* Grid para disposición de características */
+    display: grid;
+    
+    /* Columnas responsivas: mínimo 250px, máximo 1 fracción */
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    
+    /* Espacio entre elementos */
+    gap: 30px;
+}
+
+.feature-card {
+    /* Texto centrado en cada tarjeta */
+    text-align: center;
+    
+    /* Espaciado interno */
+    padding: 30px 20px;
+    
+    /* Bordes redondeados */
+    border-radius: 10px;
+    
+    /* Fondo gris claro */
+    background-color: #f8f9fa;
+    
+    /* Transición suave para efectos hover */
+    transition: transform 0.3s;
+}
+
+/* Efecto hover para tarjetas de características */
+.feature-card:hover {
+    transform: translateY(-5px); /* Elevación sutil al pasar el mouse */
+}
+
+.feature-icon {
+    /* Iconos grandes */
+    font-size: 3rem;
+    
+    /* Color turquesa consistente */
+    color: #4fd1c7;
+    
+    /* Espacio debajo del icono */
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    /* Tamaño de fuente para títulos de características */
+    font-size: 1.3rem;
+    
+    /* Espacio debajo del título */
+    margin-bottom: 15px;
+    
+    /* Color azul oscuro */
+    color: #1a365d;
+}
+
+/* ================================
+   SECCIÓN DE TESTIMONIOS
+================================ */
+.testimonials {
+    /* Fondo gris claro */
+    background-color: #f8f9fa;
+}
+
+.testimonial-slider {
+    /* Ancho máximo para el slider */
+    max-width: 800px;
+    
+    /* Centrado horizontal */
+    margin: 0 auto;
+    
+    /* Texto centrado */
+    text-align: center;
+}
+
+.testimonial {
+    /* Fondo blanco para cada testimonio */
+    background-color: white;
+    
+    /* Espaciado interno generoso */
+    padding: 40px;
+    
+    /* Bordes redondeados */
+    border-radius: 10px;
+    
+    /* Sombra sutil */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    
+    /* Espacio entre testimonios */
+    margin-bottom: 30px;
+}
+
+.testimonial-text {
+    /* Tamaño de fuente ligeramente mayor */
+    font-size: 1.1rem;
+    
+    /* Estilo cursiva para cita */
+    font-style: italic;
+    
+    /* Espacio debajo del texto */
+    margin-bottom: 20px;
+    
+    /* Color gris para texto */
+    color: #555;
+}
+
+.testimonial-author {
+    /* Nombre del autor en negrita */
+    font-weight: 700;
+    
+    /* Color azul oscuro */
+    color: #1a365d;
+}
+
+/* ================================
+   PIE DE PÁGINA (FOOTER)
+================================ */
+footer {
+    /* Fondo azul oscuro consistente con header */
+    background-color: #1a365d;
+    
+    /* Texto blanco */
+    color: white;
+    
+    /* Espaciado: 60px arriba, 20px abajo */
+    padding: 60px 0 20px;
+}
+
+.footer-content {
+    /* Grid para columnas del footer */
+    display: grid;
+    
+    /* Columnas responsivas: mínimo 250px, máximo 1 fracción */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    
+    /* Espacio entre columnas */
+    gap: 40px;
+    
+    /* Espacio debajo del contenido principal */
+    margin-bottom: 40px;
+}
+
+.footer-column h3 {
+    /* Tamaño de fuente para títulos de columna */
+    font-size: 1.3rem;
+    
+    /* Espacio debajo del título */
+    margin-bottom: 20px;
+    
+    /* Color turquesa para destacar */
+    color: #4fd1c7;
+}
+
+.footer-column p, .footer-column a {
+    /* Color gris claro para texto */
+    color: #ccc;
+    
+    /* Espacio entre elementos */
+    margin-bottom: 10px;
+    
+    /* Elementos de bloque para ocupar línea completa */
+    display: block;
+    
+    /* Sin subrayado en enlaces */
+    text-decoration: none;
+    
+    /* Transición suave para efectos hover */
+    transition: color 0.3s;
+}
+
+/* Efecto hover para enlaces del footer */
+.footer-column a:hover {
+    color: #4fd1c7; /* Cambia a turquesa al pasar el mouse */
+}
+
+.copyright {
+    /* Texto centrado */
+    text-align: center;
+    
+    /* Espacio arriba y línea separadora */
+    padding-top: 20px;
+    
+    /* Línea sutil en la parte superior */
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    
+    /* Color gris claro para texto de copyright */
+    color: #aaa;
+    
+    /* Tamaño de fuente ligeramente menor */
+    font-size: 0.9rem;
+}
+
+/* ================================
+   ESTILOS RESPONSIVOS
+================================ */
+
+/* 
+MEDIA QUERY PARA TABLETS Y DISPOSITIVOS PEQUEÑOS
+(768px o menos)
+*/
+@media (max-width: 768px) {
+    .header-container {
+        /* Cambia a disposición vertical */
+        flex-direction: column;
+        
+        /* Espacio entre logo y navegación */
+        gap: 15px;
+    }
+    
+    nav ul {
+        /* Menos espacio entre elementos del menú */
+        gap: 15px;
+        
+        /* Permite que los elementos se envuelvan en varias líneas */
+        flex-wrap: wrap;
+        
+        /* Centra los elementos del menú */
+        justify-content: center;
+    }
+    
+    .hero h1 {
+        /* Título hero más pequeño en móviles */
+        font-size: 2.2rem;
+    }
+    
+    .about-content {
+        /* Cambia a disposición vertical */
+        flex-direction: column;
+    }
+    
+    .section-title h2 {
+        /* Títulos de sección más pequeños */
+        font-size: 2rem;
+    }
+}
+
+/* 
+MEDIA QUERY PARA MÓVILES PEQUEÑOS
+(480px o menos)
+*/
+@media (max-width: 480px) {
+    .hero {
+        /* Menos espaciado vertical en móviles */
+        padding: 70px 0;
+    }
+    
+    section {
+        /* Menos espaciado entre secciones en móviles */
+        padding: 60px 0;
+    }
+    
+    .products-grid, .features-grid {
+        /* Una sola columna en móviles pequeños */
+        grid-template-columns: 1fr;
+    }
+}
